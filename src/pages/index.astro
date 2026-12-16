@@ -1,0 +1,90 @@
+---
+import Base from "../layouts/Base.astro";
+import RepoCard from "../components/RepoCard.astro";
+import PostList from "../components/PostList.astro";
+import { repos } from "../data/projects";
+import { getPosts } from "../lib/posts";
+import { site } from "../data/site";
+
+const posts = (await getPosts()).slice(0, 3);
+const stack = [
+  ["Go", "TypeScript", "Python"],
+  ["PostgreSQL", "Redis", "Docker", "Kubernetes", "OpenAPI", "GitHub Actions", "Linux"],
+];
+---
+
+<Base active="home">
+  <section class="hero">
+    <img class="pixel" src="/avatar.png" width="128" height="128" alt="Pixel-art portrait" />
+    <div>
+      <div class="eyebrow">$ whoami</div>
+      <h1>Hi, I'm {site.name}.<br />I build <em>APIs &amp; dev tools</em>.</h1>
+      <p>Software engineer focused on backend systems and integrations. I like Linux, clean interfaces and tools that get out of the way.</p>
+      <div class="btns">
+        <a class="btn primary" href="/projects/">See my projects →</a>
+        <a class="btn ghost" href="/cv.pdf">↓ Download CV</a>
+      </div>
+      <div class="status"><i></i>Open to freelance &amp; new roles</div>
+    </div>
+  </section>
+
+  <div class="label"><span><b>#</b> pinned repositories</span><a href="/projects/">all projects →</a></div>
+  <div class="repos">
+    {repos.map((r) => <RepoCard {...r} tags={undefined} hl={r.featured} />)}
+  </div>
+
+  <div class="label"><span><b>#</b> stack</span></div>
+  <div class="tags stack">
+    {stack[0].map((t) => <span class="tag a">{t}</span>)}
+    {stack[1].map((t) => <span class="tag">{t}</span>)}
+  </div>
+
+  <div class="two">
+    <div>
+      <div class="label"><span><b>#</b> latest writing</span><a href="/blog/">all posts →</a></div>
+      <PostList posts={posts} />
+    </div>
+    <div>
+      <div class="label"><span><b>#</b> contact</span></div>
+      <div class="card contact">
+        <h3>Let's work together.</h3>
+        <p>Freelance project, full-time role, or just saying hi.</p>
+        <div class="row">
+          <a href={`mailto:${site.email}`}>email <span>{site.email} ↗</span></a>
+          <a href={site.linkedin}>linkedin <span>/in/yourname ↗</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .hero{display:flex;gap:40px;align-items:center;padding:80px 0 64px}
+  .hero img{flex-shrink:0}
+  .eyebrow{font-family:var(--mono);font-size:14px;color:var(--accent-text);margin-bottom:10px}
+  h1{font-size:50px;line-height:1.08;letter-spacing:-1.5px;margin-bottom:16px}
+  h1 em{font-style:normal;color:var(--accent-text)}
+  .hero p{font-size:18px;color:var(--muted);max-width:600px;margin-bottom:28px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--border);border-radius:99px;padding:5px 12px;margin-top:18px}
+  .status i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e}
+  .repos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:64px}
+  .stack{gap:10px;margin-bottom:64px}
+  .two{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+  .contact h3{font-size:22px;margin-bottom:8px;letter-spacing:-.3px}
+  .contact p{color:var(--muted);font-size:15px;margin-bottom:20px}
+  .row{display:flex;flex-direction:column;gap:10px}
+  .row a{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:14px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface2)}
+  .row a:hover{border-color:var(--accent)}
+  .row span{color:var(--accent-text);overflow-wrap:anywhere;text-align:right}
+  @media (max-width:860px){
+    .repos{grid-template-columns:1fr 1fr}
+    .two{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .hero{flex-direction:column;align-items:flex-start;gap:20px;padding:36px 0 40px}
+    h1{font-size:34px}
+    .hero p{font-size:16px}
+    .repos{grid-template-columns:1fr}
+  }
+</style>

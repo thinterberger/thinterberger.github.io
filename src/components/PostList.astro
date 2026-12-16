@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { isoDate } from "../lib/posts";
+
+type Props = { posts: CollectionEntry<"blog">[] };
+const { posts } = Astro.props;
+---
+
+<div class="card list">
+  {
+    posts.map((p) => (
+      <a class="post" href={`/blog/${p.id}/`}>
+        <div>
+          <h4>{p.data.title}</h4>
+          <p>{p.data.description}</p>
+        </div>
+        <time datetime={p.data.date.toISOString()}>{isoDate(p.data.date)}</time>
+      </a>
+    ))
+  }
+</div>
+
+<style>
+  .list{padding:6px 22px}
+  .post{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--border)}
+  .post:last-child{border:0}
+  .post:hover h4{color:var(--accent-text)}
+  h4{font-size:16px;font-weight:600;margin-bottom:2px}
+  p{font-size:14px;color:var(--muted)}
+  time{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;padding-top:3px}
+  @media (max-width:640px){
+    .post{flex-direction:column-reverse;gap:2px}
+  }
+</style>
