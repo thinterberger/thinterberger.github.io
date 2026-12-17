@@ -33,11 +33,5 @@ export const repos = await Promise.all(
 );
 
 export const clientWork = [
-  { name: "client: logistics api", description: "Integration layer connecting 6 carrier APIs for a logistics company.", meta: "2025 · private" },
-  { name: "client: payments sync", description: "Reconciliation service keeping a shop and its payment provider in sync.", meta: "2024 · private" },
+  { name: "Nonna Anna — mobile app", description: "Cross-platform React Native app for Android and iOS, from concept to production. Authentication and data storage.", meta: "2023–now · freelance" },
 ];
-
-export const languageColors: Record<string, string> = {
-  Java: "#b07219", Go: "#00add8", TypeScript: "#3178c6", JavaScript: "#f1e05a", Python: "#3572a5",
-  Shell: "#89e051", Lua: "#000080", Astro: "#ff5a03", C: "#555555", Assembly: "#6e4c13",
-};

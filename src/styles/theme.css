@@ -31,13 +31,14 @@ a.row:hover .t{color:var(--accent)}
 .status{color:var(--muted);font-size:13px;margin-top:20px}
 .status::before{content:"● ";color:#9ece6a}
 footer{margin-top:96px;padding-top:20px;border-top:1px solid var(--rule);color:var(--muted);font-size:13px}
-.me-intro{display:grid;grid-template-columns:176px 1fr;gap:0 40px;align-items:start}
-.me-intro h1{grid-column:2}
-.me-intro figure{grid-column:1;grid-row:2}
-.me-intro .txt{grid-column:2;grid-row:2}
-.me-intro figure{border:1px solid var(--rule);padding:8px;background:#0a0c10}
-.me-intro img{display:block;width:100%;height:auto;image-rendering:pixelated}
-.me-intro figcaption{font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
+.rec{border-left:2px solid var(--accent);padding:4px 0 4px 24px;margin:28px 0 48px}
+.rec p{color:var(--muted);max-width:64ch;margin-bottom:18px;line-height:1.85}
+.rec p:first-child::before{content:"“ ";color:var(--accent)}
+.rec p:last-of-type::after{content:" ”";color:var(--accent)}
+.rec figcaption{margin-top:24px;font-size:14px}
+.rec .who{font-weight:600;color:var(--text)}
+.rec .role{color:var(--muted);font-size:13px;display:block}
+.rec .full{color:var(--accent);font-size:13px;display:inline-block;margin-top:8px}
 .back{display:inline-block;color:var(--muted);font-size:14px;margin-bottom:32px}
 .meta{color:var(--muted);font-size:13px;margin-bottom:12px}
 .meta i{font-style:normal;color:var(--accent)}
@@ -54,4 +55,4 @@ article .sub{font-size:17px;color:var(--muted);padding-bottom:32px;margin-bottom
 .prose blockquote{border:1px solid var(--rule);border-left:2px solid #e0af68;padding:14px 18px;margin:0 0 32px;color:var(--text)}
 .prose blockquote p{margin:0!important}
 .prose blockquote strong{color:#e0af68}
-@media (max-width:560px){.me-intro{grid-template-columns:1fr}.me-intro>*{grid-column:1!important;grid-row:auto!important}.me-intro figure{width:128px;margin-bottom:24px}h1{font-size:28px}article h1{font-size:28px}.row{grid-template-columns:1fr}.row .d{grid-column:1}.row .v{display:none}.sec{margin-top:56px}}
+@media (max-width:560px){h1{font-size:28px}article h1{font-size:28px}.row{grid-template-columns:1fr}.row .d{grid-column:1}.row .v{display:none}.sec{margin-top:56px}.rec{padding-left:16px}}
