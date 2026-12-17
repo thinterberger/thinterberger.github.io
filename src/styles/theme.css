@@ -1,4 +1,4 @@
-:root{--bg:#0e1116;--text:#d6dbe1;--muted:#6e7781;--accent:#7aa2f7;--rule:#1f252d}
+:root{--bg:#0e1116;--text:#d6dbe1;--muted:#8b949e;--accent:#7aa2f7;--rule:#1f252d}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font:15px/1.8 "JetBrains Mono","Fira Code",ui-monospace,monospace;max-width:780px;margin:0 auto;padding:48px 24px 96px}
 a{color:inherit;text-decoration:none}
