@@ -1,51 +1,34 @@
 ---
 import Base from "../layouts/Base.astro";
-import RepoCard from "../components/RepoCard.astro";
 import { repos, clientWork } from "../data/projects";
 
-const featured = repos.find((r) => r.featured);
-const others = repos.filter((r) => r !== featured);
+const clients = clientWork.map((work) => {
+  const [year, visibility] = work.meta.split(" · ");
+  return { ...work, name: work.name.replace(/^client: /, ""), year, visibility };
+});
 ---
 
 <Base title="Projects" description="Open-source tools, client work and experiments." active="projects">
-  <header class="page">
-    <div class="label"><span><b>$</b> ls ~/projects</span></div>
-    <h1>Projects</h1>
-    <p>Open-source tools, client work and experiments. Stars and languages are pulled from GitHub at build time.</p>
-  </header>
+  <h1>projects</h1>
+  <p class="lede">Open-source tools, client work and experiments.</p>
 
-  {
-    featured && (
-      <div class="card feature">
-        <div class="badge">
-          ★ featured{featured.stars !== undefined && ` · ★ ${featured.stars}`}
-          {featured.language && ` · ${featured.language}`}
-        </div>
-        <h2>{featured.name}</h2>
-        <p>{featured.description}</p>
-        {featured.bullets && <ul>{featured.bullets.map((b) => <li>{b}</li>)}</ul>}
-        {featured.tags && <div class="tags">{featured.tags.map((t, i) => <span class:list={["tag", { a: i === 0 }]}>{t}</span>)}</div>}
-        <a class="btn primary" href={featured.url}>View on GitHub ↗</a>
-      </div>
-    )
-  }
+  <h2 class="sec">open source<small>{repos.length}</small></h2>
+  {repos.map((repo) => (
+    <a class="row" href={repo.url}>
+      <span class="k">{repo.language?.toLowerCase()}</span>
+      <span class="t">{repo.name}{repo.featured && <> <i>★</i></>}</span>
+      <span class="v">↗</span>
+      <span class="d">{repo.description}</span>
+    </a>
+  ))}
 
-  <div class="grid">
-    {others.map((r) => <RepoCard {...r} />)}
-    {clientWork.map((c) => <RepoCard {...c} tags={["client work"]} client />)}
-  </div>
+  <h2 class="sec">client work<small>{clients.length}</small></h2>
+  {clients.map((work) => (
+    <div class="row">
+      <span class="k">{work.year}</span>
+      <span class="t">{work.name}</span>
+      <span class="v">{work.visibility}</span>
+      <span class="d">{work.description}</span>
+    </div>
+  ))}
 </Base>
-
-<style>
-  .feature{padding:32px;margin-bottom:28px}
-  .badge{font-family:var(--mono);font-size:12px;color:var(--accent-text);margin-bottom:10px}
-  h2{font-family:var(--mono);font-size:24px;margin-bottom:10px;overflow-wrap:anywhere}
-  .feature p{color:var(--muted);margin-bottom:18px;max-width:640px}
-  ul{list-style:none;margin-bottom:22px}
-  li{font-size:15px;padding:4px 0}
-  li::before{content:"→ ";color:var(--accent-text);font-family:var(--mono)}
-  .feature .tags{margin-bottom:22px}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  @media (max-width:860px){ .grid{grid-template-columns:1fr 1fr} }
-  @media (max-width:640px){ .grid{grid-template-columns:1fr} .feature{padding:22px} h2{font-size:20px} }
-</style>

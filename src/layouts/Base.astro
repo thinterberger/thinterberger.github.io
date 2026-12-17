@@ -7,14 +7,13 @@ const { title, description = site.description, active } = Astro.props;
 const links = [
   ["home", "/"],
   ["projects", "/projects/"],
-  ["blog", "/blog/"],
+  ["writing", "/blog/"],
   ["about", "/about/"],
-  ["cv", "/cv.pdf"],
 ];
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -24,55 +23,16 @@ const links = [
     <link rel="icon" type="image/png" href="/avatar.png" />
     <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <script is:inline>
-      (() => {
-        const d = document.documentElement, mq = matchMedia("(prefers-color-scheme: light)");
-        const set = (t) => (d.dataset.theme = t);
-        set(localStorage.theme || (mq.matches ? "light" : "dark"));
-        mq.addEventListener("change", (e) => localStorage.theme || set(e.matches ? "light" : "dark"));
-        addEventListener("click", (e) => {
-          if (e.target.closest(".toggle")) set((localStorage.theme = d.dataset.theme === "light" ? "dark" : "light"));
-        });
-      })();
-    </script>
   </head>
   <body>
-    <div class="wrap">
-      <nav class="top">
-        <a class="logo" href="/">~/<span>thinterberger</span></a>
-        <div class="links">
-          {links.map(([name, href]) => <a href={href} class:list={{ on: name === active }}>{name}</a>)}
-        </div>
-        <button class="toggle" type="button" aria-label="Toggle dark mode"></button>
+    <header>
+      <a class="me" href="/">~/thinterberger</a>
+      <nav>
+        {links.map(([name, href]) => <a href={href} class:list={{ on: name === active }}>{name}</a>)}
+        <a href="/cv.pdf">cv.pdf</a>
       </nav>
-      <main><slot /></main>
-    </div>
-    <footer class="bot">
-      <div class="wrap">
-        <span>© {new Date().getFullYear()} {site.name}</span>
-        <span><a href="/rss.xml">rss</a> · built with astro · <a class="accent" href={site.github}>github ↗</a></span>
-      </div>
-    </footer>
+    </header>
+    <main><slot /></main>
+    <footer>© {new Date().getFullYear()} {site.name} · <a href="/rss.xml">rss</a></footer>
   </body>
 </html>
-
-<style>
-  nav.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--border)}
-  .logo{font-family:var(--mono);font-weight:600;font-size:15px}
-  .logo span{color:var(--accent-text)}
-  .links{display:flex;gap:28px;font-family:var(--mono);font-size:14px;color:var(--muted)}
-  .links a:hover,.links a.on{color:var(--text)}
-  .links a.on::before{content:"> ";color:var(--accent-text)}
-  .toggle{width:34px;height:30px;border:1px solid var(--border);border-radius:8px;display:grid;place-items:center;font:inherit;font-size:14px;color:var(--muted);background:none;cursor:pointer}
-  .toggle:hover{color:var(--text)}
-  .toggle::before{content:"☀"}
-  :global([data-theme=light]) .toggle::before{content:"☾"}
-  footer.bot{border-top:1px solid var(--border);margin-top:88px;padding:26px 0;font-family:var(--mono);font-size:13px;color:var(--muted)}
-  footer.bot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  footer a:hover{color:var(--text)}
-  @media (max-width:640px){
-    nav.top{flex-wrap:wrap;padding:18px 0 14px}
-    .links{order:3;flex-basis:100%;gap:20px;padding-top:12px;flex-wrap:wrap}
-    footer.bot{margin-top:48px}
-  }
-</style>

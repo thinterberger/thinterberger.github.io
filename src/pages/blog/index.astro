@@ -1,16 +1,22 @@
 ---
 import Base from "../../layouts/Base.astro";
-import PostList from "../../components/PostList.astro";
-import { getPosts } from "../../lib/posts";
+import { getPosts, isoDate } from "../../lib/posts";
 
 const posts = await getPosts();
+const minutes = (body = "") => Math.max(1, Math.round(body.split(/\s+/).length / 200));
 ---
 
-<Base title="Blog" description="Notes on APIs, backend systems and tooling." active="blog">
-  <header class="page">
-    <div class="label"><span><b>$</b> ls ~/blog</span><a href="/rss.xml">rss ↗</a></div>
-    <h1>Blog</h1>
-    <p>Notes on APIs, backend systems and tooling.</p>
-  </header>
-  <PostList posts={posts} />
+<Base title="Writing" description="Notes on APIs, backend systems and tooling." active="writing">
+  <h1>writing</h1>
+  <p class="lede">Notes on APIs, backend systems and tooling.</p>
+
+  <h2 class="sec">{posts[0].data.date.getFullYear()}<small>{posts.length} posts</small></h2>
+  {posts.map((post) => (
+    <a class="row" href={`/blog/${post.id}/`}>
+      <time class="k" datetime={post.data.date.toISOString()}>{isoDate(post.data.date)}</time>
+      <span class="t">{post.data.title}</span>
+      <span class="v">{minutes(post.body)} min</span>
+      <span class="d">{post.data.description}</span>
+    </a>
+  ))}
 </Base>

@@ -3,102 +3,47 @@ import Base from "../layouts/Base.astro";
 import { site } from "../data/site";
 
 const jobs = [
-  { time: "2024 — now", role: "Senior Software Engineer", co: "Company A · API platform", text: "Lead the API gateway and integration team. Cut p95 latency by 40%.", tags: ["Go", "Kubernetes"] },
-  { time: "2021 — 2024", role: "Backend Developer", co: "Company B · Integrations", text: "Built connectors for 30+ third-party APIs and a webhook delivery system.", tags: ["Python", "PostgreSQL"] },
-  { time: "2019 — 2021", role: "Junior Developer", co: "Company C · Web", text: "Full-stack work on customer portals.", tags: ["TypeScript", "React"] },
-  { time: "2015 — 2019", role: "B.Sc. Computer Science", co: "University" },
+  { time: "2024–now", role: "Senior Software Engineer", co: "Company A", text: "Lead the API gateway and integration team. Cut p95 latency by 40%." },
+  { time: "2021–2024", role: "Backend Developer", co: "Company B", text: "Built connectors for 30+ third-party APIs and a webhook delivery system." },
+  { time: "2019–2021", role: "Junior Developer", co: "Company C", text: "Full-stack work on customer portals." },
+  { time: "2015–2019", role: "B.Sc. Computer Science", co: "University" },
 ];
-const skills = {
-  languages: [["Go", "TypeScript", "Python"], ["SQL", "Bash"]],
-  infrastructure: [[], ["Docker", "Kubernetes", "GitHub Actions", "Terraform"]],
-  data: [[], ["PostgreSQL", "Redis", "Kafka"]],
-};
+const skills = [
+  ["languages", "go, typescript, python, sql, bash"],
+  ["infrastructure", "docker, kubernetes, github actions, terraform"],
+  ["data", "postgresql, redis, kafka"],
+];
 ---
 
 <Base title="About" description={`About ${site.name}: experience, skills and CV.`} active="about">
-  <section class="intro">
-    <img class="pixel" src="/avatar.png" width="256" height="256" alt="Pixel-art portrait" />
-    <div>
-      <div class="label"><span><b>$</b> cat about.md</span></div>
-      <h1>About me</h1>
-      <p>I'm a software engineer who enjoys the unglamorous parts of software: APIs, integrations, queues and the tooling that keeps them running.</p>
-      <p>Over the last few years I've built integration platforms, internal developer tools and a handful of open-source projects. Outside of work: Linux tinkering, mountains and too much coffee.</p>
-      <div class="facts"><div><b>7+</b>years coding</div><div><b>20+</b>public repos</div><div><b>EN / DE</b>languages</div></div>
-    </div>
-  </section>
-
-  <div class="cols">
-    <div>
-      <div class="label"><span><b>#</b> experience</span></div>
-      <div class="tl">
-        {
-          jobs.map((j, i) => (
-            <div class:list={["job", { now: i === 0 }]}>
-              <time>{j.time}</time>
-              <h3>{j.role}</h3>
-              <div class="co">{j.co}</div>
-              {j.text && <p>{j.text}</p>}
-              {j.tags && <div class="tags">{j.tags.map((t) => <span class="tag">{t}</span>)}</div>}
-            </div>
-          ))
-        }
-      </div>
-    </div>
-    <div>
-      <div class="label"><span><b>#</b> skills</span></div>
-      {
-        Object.entries(skills).map(([group, [hi, rest]]) => (
-          <h4>{group}</h4>
-          <div class="tags skill">
-            {hi.map((t) => <span class="tag a">{t}</span>)}
-            {rest.map((t) => <span class="tag">{t}</span>)}
-          </div>
-        ))
-      }
-      <div class="label cvlabel"><span><b>#</b> cv</span></div>
-      <div class="card">
-        <div class="cv">
-          <div class="file">PDF</div>
-          <div><h4>{site.name} — CV</h4><p>1 page · updated Dec 2026</p></div>
-        </div>
-        <a class="btn primary" href="/cv.pdf">↓ Download CV</a>
-      </div>
+  <div class="me-intro">
+    <h1>about</h1>
+    <figure>
+      <img src="/avatar.png" width="64" height="64" alt="Pixel-art portrait" />
+      <figcaption>avatar.png · 64×64</figcaption>
+    </figure>
+    <div class="txt">
+      <p class="lede">I'm a software engineer who enjoys the unglamorous parts of software: APIs, integrations, queues and the tooling that keeps them running.</p>
+      <p class="lede">Over the last few years I've built integration platforms, internal developer tools and a handful of open-source projects. Outside of work: Linux tinkering, mountains and too much coffee.</p>
     </div>
   </div>
-</Base>
 
-<style>
-  .intro{display:grid;grid-template-columns:256px 1fr;gap:48px;padding:64px 0 56px;align-items:start}
-  .intro img{border-radius:24px}
-  h1{font-size:44px;letter-spacing:-1.2px;margin-bottom:16px}
-  .intro p{font-size:17px;color:var(--muted);margin-bottom:14px;max-width:640px}
-  .facts{display:flex;flex-wrap:wrap;gap:16px 28px;margin-top:22px;font-family:var(--mono);font-size:13px;color:var(--muted)}
-  .facts b{display:block;color:var(--text);font-size:22px;font-family:var(--sans)}
-  .cols{display:grid;grid-template-columns:1.5fr 1fr;gap:48px}
-  .tl{position:relative;padding-left:28px}
-  .tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--border)}
-  .job{position:relative;padding-bottom:30px}
-  .job::before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
-  .job.now::before{background:var(--accent);box-shadow:0 0 12px var(--accent)}
-  .job time{font-family:var(--mono);font-size:12px;color:var(--accent-text)}
-  .job h3{font-size:19px;margin:2px 0}
-  .co{color:var(--muted);font-size:14px;margin-bottom:8px}
-  .job p{font-size:15px;margin-bottom:10px}
-  .job .tags{gap:6px}
-  h4{font-family:var(--mono);font-size:13px;color:var(--muted);font-weight:400;margin:0 0 10px}
-  .skill{margin-bottom:22px}
-  .cvlabel{margin-top:12px}
-  .cv{display:flex;gap:16px;align-items:center;margin-bottom:18px}
-  .file{width:52px;height:64px;border:1px solid var(--border);border-radius:8px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:var(--accent-text);background:var(--accent-soft)}
-  .cv h4{font-family:var(--sans);font-size:16px;font-weight:700;color:var(--text);margin:0}
-  .cv p{font-size:13px;color:var(--muted)}
-  .card .btn{font-size:14px;padding:9px 16px}
-  @media (max-width:860px){
-    .intro{grid-template-columns:1fr;gap:28px;padding:36px 0 40px}
-    .intro img{width:128px;height:128px;border-radius:18px}
-    .cols{grid-template-columns:1fr}
-  }
-  @media (max-width:640px){
-    h1{font-size:34px}
-  }
-</style>
+  <h2 class="sec">experience</h2>
+  {jobs.map((job) => (
+    <div class="row">
+      <span class="k">{job.time}</span>
+      <span class="t">{job.role} <i>@ {job.co}</i></span>
+      <span></span>
+      {job.text && <span class="d">{job.text}</span>}
+    </div>
+  ))}
+
+  <h2 class="sec">stack</h2>
+  {skills.map(([group, items]) => (
+    <div class="row">
+      <span class="k">{group}</span>
+      <span class="t" style="font-weight:400">{items}</span>
+    </div>
+  ))}
+  <div class="links"><a href="/cv.pdf">download cv.pdf ↓</a></div>
+</Base>

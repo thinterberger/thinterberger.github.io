@@ -2,7 +2,6 @@
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import { getPosts, isoDate } from "../../lib/posts";
-import { site } from "../../data/site";
 
 export async function getStaticPaths() {
   return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
@@ -10,66 +9,16 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { title, description, date, tags } = post.data;
-const { Content, headings } = await render(post);
+const { Content } = await render(post);
 const minutes = Math.max(1, Math.round((post.body ?? "").split(/\s+/).length / 200));
 ---
 
-<Base title={title} description={description} active="blog">
-  <div class="layout">
-    <article>
-      <a class="back" href="/blog/">← all posts</a>
-      <div class="pmeta">
-        <time datetime={date.toISOString()}>{isoDate(date)}</time><span>·</span><span>{minutes} min read</span>
-        {tags[0] && <><span>·</span><span class="accent">#{tags[0]}</span></>}
-      </div>
-      <h1>{title}</h1>
-      <p class="lead">{description}</p>
-      <div class="author">
-        <img src="/avatar.png" width="44" height="44" alt="" />
-        <div><b>{site.name}</b><div class="muted">Software Engineer</div></div>
-      </div>
-      <div class="prose"><Content /></div>
-    </article>
-    <aside>
-      <div class="toc">
-        <div class="label"><span><b>#</b> on this page</span></div>
-        {headings.filter((h) => h.depth === 2).map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
-        <div class="tags">{tags.map((t, i) => <span class:list={["tag", { a: i === 0 }]}>{t}</span>)}</div>
-      </div>
-    </aside>
-  </div>
+<Base title={title} description={description} active="writing">
+  <article>
+    <a class="back" href="/blog/">← writing</a>
+    <p class="meta"><time datetime={date.toISOString()}>{isoDate(date)}</time> · {minutes} min read{tags.length > 0 && <> · {tags.map((tag) => <i>#{tag} </i>)}</>}</p>
+    <h1>{title}</h1>
+    <p class="sub">{description}</p>
+    <div class="prose"><Content /></div>
+  </article>
 </Base>
-
-<style>
-  .layout{display:grid;grid-template-columns:minmax(0,700px) 220px;justify-content:space-between;gap:56px;padding-top:56px}
-  .back{font-family:var(--mono);font-size:13px;color:var(--accent-text);display:inline-block;margin-bottom:28px}
-  .pmeta{font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:0 14px;margin-bottom:14px}
-  h1{font-size:44px;line-height:1.12;letter-spacing:-1.2px;margin-bottom:18px}
-  .lead{font-size:19px;color:var(--muted);margin-bottom:28px}
-  .author{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:36px;font-size:14px}
-  .author img{border-radius:10px;border:1px solid var(--border)}
-  .prose :global(h2){font-size:26px;letter-spacing:-.4px;margin:36px 0 12px;scroll-margin-top:24px}
-  .prose :global(h2::before){content:"## ";font-family:var(--mono);color:var(--accent-text);font-size:20px}
-  .prose :global(p){font-size:17px;margin-bottom:18px}
-  .prose :global(a){color:var(--accent-text);text-decoration:underline}
-  .prose :global(:not(pre) > code){font-family:var(--mono);font-size:14px;background:var(--accent-soft);color:var(--accent-text);padding:2px 6px;border-radius:5px}
-  .prose :global(blockquote){border-left:3px solid var(--accent);background:var(--accent-soft);padding:14px 20px;border-radius:0 10px 10px 0;margin:8px 0 24px}
-  .prose :global(blockquote p){font-size:16px;margin:0}
-  /* Shiki dual themes (defaultColor: false) switched by data-theme */
-  .prose :global(pre){font-family:var(--mono);font-size:14px;line-height:1.75;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:0 18px 16px;margin:8px 0 24px;overflow-x:auto}
-  .prose :global(pre[data-language]::before){content:attr(data-language);display:block;margin:0 -18px 16px;padding:8px 18px;border-bottom:1px solid var(--border);background:var(--surface2);font-size:12px;color:var(--muted);text-align:right}
-  .prose :global(pre span){color:var(--shiki-dark)}
-  :global([data-theme=light]) .prose :global(pre span){color:var(--shiki-light)}
-  aside .toc{position:sticky;top:24px;font-size:14px}
-  .toc a{display:block;padding:6px 0 6px 14px;border-left:2px solid var(--border);color:var(--muted)}
-  .toc a:hover{border-color:var(--accent);color:var(--text)}
-  .toc .tags{gap:6px;margin-top:28px}
-  @media (max-width:900px){
-    .layout{grid-template-columns:minmax(0,1fr);padding-top:36px}
-    aside{display:none}
-  }
-  @media (max-width:640px){
-    h1{font-size:34px}
-    .lead{font-size:17px}
-  }
-</style>
