@@ -1,13 +1,15 @@
 ---
 import "../styles/theme.css";
 import { site } from "../data/site";
+import { getPosts } from "../lib/posts";
 
 type Props = { title?: string; description?: string; active?: string };
 const { title, description = site.description, active } = Astro.props;
+const hasPosts = (await getPosts()).length > 0;
 const links = [
   ["home", "/"],
   ["projects", "/projects/"],
-  ["writing", "/blog/"],
+  ...(hasPosts ? [["writing", "/blog/"]] : []),
   ["about", "/about/"],
 ];
 ---
