@@ -3,21 +3,25 @@ import Base from "../layouts/Base.astro";
 import { site } from "../data/site";
 
 const jobs = [
-  { time: "2025–now", role: "Software Engineer", co: "MCP-Builder.ai", text: "Backend services built independently, including a licensing service and secrets storage. Automated batch jobs for infrastructure maintenance." },
-  { time: "2023–now", role: "App Developer, freelance", co: "Nonna Anna", text: "Cross-platform app for Android and iOS in React Native, from concept to production. Authentication and data storage." },
-  { time: "2022–2023", role: "Civilian Service", co: "FOKUS MENSCH", text: "Excel-based visualisation system for client progress; technical support for social workers." },
+  { time: "2025–now", role: "Software Engineer", co: "MCP-Builder.ai", text: "AI coding governance platform: Python/Supabase Postgres backend and TypeScript client enforcing tool-call allow/deny rules for Claude Code, Codex, and OpenCode. Built per-tool MCP authorization in Java and Spring Security, closed a guardrail bypass, and hardened multi-tenant services." },
+  { time: "2026", role: "Full Stack Engineer, part-time", co: "Inno7 Solutions", text: "Document validation platform in Java, Spring, Dart, and Flutter. Cut Hibernate processing of large documents from 30+ min to ~1 min, migrated LLM workloads to open-weight models for ~140×/368× lower token costs, and hardened multi-tenancy, SQLi, SSRF, and access control." },
+  { time: "2023–now", role: "App Developer, freelance", co: "Nonna Anna", text: "Subscription-based Android/iOS app built from concept to production with React Native and Expo, backed by a TypeScript/Fastify, tRPC, and PostgreSQL backend with Keycloak auth and automated CI/CD." },
+  { time: "2022–2023", role: "Civilian Service", co: "FOKUS MENSCH", text: "Excel/VBA visualisation system for client progress; technical support for social workers." },
   { time: "2023–now", role: "B.Sc. Computer Science", co: "JKU Linz", text: "Thesis: Toy Kernel on a RISC-V virtual platform for teaching." },
 ];
 const skills = [
-  ["languages", "c, java, python, typescript, rust, go, risc-v, x86"],
-  ["stack", "linux, docker, podman, git, postgres, azure"],
-  ["libraries", "spring, fastapi, tokio, react native, express"],
+  ["spoken", "german (native), english (fluent)"],
+  ["languages", "c, java, python, typescript, dart, c#"],
+  ["frameworks", "spring, hibernate, flutter, react native, fastify, trpc, drizzle orm"],
+  ["data/infra", "postgres, sql, rest api, websockets, azure, keycloak, git, linux, unix, ci/cd"],
+  ["ai/security", "mcp, open-llm, azure openai, oauth, multi-tenancy, 2fa, ssrf/sqli, iso 27001"],
+  ["low-level", "risc-v, x86, kernel development, cheri"],
 ];
 const recommendations = [
   {
     who: "Dominik Ramplet",
     role: "CEO, Apichap Solutions FlexCo · 08.2026",
-    quote: "He thinks through architecture, makes technical decisions and takes ownership of the implementation from start to finish. […] When we needed a reverse gateway application, a task we had planned well over two weeks for, Thomas delivered a working solution in under five days.",
+    quote: "Thomas plays a very important role in our engineering team and has consistently delivered on that, making sure we meet that goal. […] When we needed a reverse gateway application, a task we had planned well over two weeks for, Thomas delivered a working solution in under five days.",
   },
   {
     who: "Michael Weißenböck",
@@ -29,7 +33,7 @@ const recommendations = [
 
 <Base title="About" description={`About ${site.name}: experience and skills.`} active="about">
   <h1>about</h1>
-  <p class="lede">Developer based in Vienna, working mainly with Java &amp; C, focused on building reliable, performant software. Currently building a Toy Kernel to understand computers from the ground up.</p>
+  <p class="lede">Developer based in Vienna, working mainly with Java, Python &amp; C on backend systems, security, and AI tooling — focused on building reliable, performant software. Currently building a Toy Kernel to understand computers from the ground up.</p>
   <p class="lede">Outside of work I'm into hobby projects, learning new tech, and reading about communication and the craft of software itself.</p>
 
   <h2 class="sec">experience</h2>

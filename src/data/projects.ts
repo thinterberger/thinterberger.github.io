@@ -33,5 +33,14 @@ export const repos = await Promise.all(
 );
 
 export const clientWork = [
-  { name: "Nonna Anna — mobile app", description: "Cross-platform React Native app for Android and iOS, from concept to production. Authentication and data storage.", meta: "2023–now · freelance" },
+  {
+    name: "Nonna Anna — mobile app",
+    description: "Subscription-based React Native/Expo app for Android and iOS with a TypeScript/Fastify, tRPC, and PostgreSQL backend, Keycloak auth, and automated CI/CD.",
+    meta: "2023–now · freelance",
+    links: [
+      { label: "website", href: "https://www.nonna-anna.com/app/" },
+      { label: "app store", href: "https://apps.apple.com/de/app/nonna-anna/id6612037948" },
+      { label: "google play", href: "https://play.google.com/store/apps/details?id=nonnaanna.dib.app" },
+    ],
+  },
 ];

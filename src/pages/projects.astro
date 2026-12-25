@@ -28,7 +28,17 @@ const clients = clientWork.map((work) => {
       <span class="k">{work.year}</span>
       <span class="t">{work.name}</span>
       <span class="v">{work.visibility}</span>
-      <span class="d">{work.description}</span>
+      <span class="d">
+        {work.description}
+        {work.links && (
+          <>
+            {" "}
+            {work.links.map((link, i) => (
+              <><a href={link.href}>{link.label}</a>{i < work.links.length - 1 ? " · " : ""}</>
+            ))}
+          </>
+        )}
+      </span>
     </div>
   ))}
 </Base>

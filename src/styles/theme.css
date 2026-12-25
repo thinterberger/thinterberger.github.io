@@ -25,6 +25,7 @@ a.row:hover .t{color:var(--accent)}
 .row .t i{font-style:normal;font-weight:400;color:var(--accent)}
 .row .v{color:var(--muted);font-size:13px}
 .row .d{grid-column:2/4;color:var(--muted);font-size:14px;line-height:1.7}
+.row .d a{color:var(--accent)}
 .links{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:28px}
 .links a{color:var(--accent);border:1px solid var(--rule);padding:4px 12px;font-size:14px}
 .links a:hover{border-color:var(--accent)}
