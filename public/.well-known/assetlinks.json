@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.thinterberger.simplefitnesstracker",
+      "sha256_cert_fingerprints": ["1A:A1:EB:43:52:2A:8B:8C:B6:95:B0:99:6E:8B:7B:5C:A0:6A:75:84:C9:26:56:B8:CD:93:30:EC:91:8C:98:6C"]
+    }
+  }
+]

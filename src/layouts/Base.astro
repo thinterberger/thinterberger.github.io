@@ -1,0 +1,37 @@
+---
+import "../styles/theme.css";
+import { site } from "../data/site";
+
+type Props = { title?: string; description?: string; active?: string };
+const { title, description = site.description, active } = Astro.props;
+const links = [
+  ["home", "/"],
+  ["projects", "/projects/"],
+  ["writing", "/blog/"],
+  ["about", "/about/"],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title ? `${title} · ${site.name}` : site.title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" type="image/png" href="/avatar.png" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <header>
+      <a class="me" href="/">~/thinterberger</a>
+      <nav>
+        {links.map(([name, href]) => <a href={href} class:list={{ on: name === active }}>{name}</a>)}
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer>© {new Date().getFullYear()} {site.name} · <a href="/rss.xml">rss</a></footer>
+  </body>
+</html>

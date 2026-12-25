@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+import { repos } from "../data/projects";
+import { getPosts, isoDate } from "../lib/posts";
+
+const posts = (await getPosts()).slice(0, 3);
+const minutes = (body = "") => Math.max(1, Math.round(body.split(/\s+/).length / 200));
+---
+
+<Base active="home">
+  <h1>{site.name}</h1>
+  <p class="lede"><b>Software engineer</b> building reliable, performant software — mainly Java &amp; C.</p>
+  <p class="lede">Based in Vienna. Currently building a Toy Kernel to understand computers from the ground up.</p>
+  <div class="links">
+    <a href={`mailto:${site.email}`}>email</a>
+    <a href={site.github}>github</a>
+    <a href={site.linkedin}>linkedin</a>
+  </div>
+  <p class="status">open to freelance &amp; new roles</p>
+
+  <h2 class="sec">writing<small>{posts.length} posts</small></h2>
+  {posts.map((post) => (
+    <a class="row" href={`/blog/${post.id}/`}>
+      <time class="k" datetime={post.data.date.toISOString()}>{isoDate(post.data.date)}</time>
+      <span class="t">{post.data.title}</span>
+      <span class="v">{minutes(post.body)} min</span>
+      <span class="d">{post.data.description}</span>
+    </a>
+  ))}
+
+  <h2 class="sec">projects<small>{repos.length} repos</small></h2>
+  {repos.map((repo) => (
+    <a class="row" href={repo.url}>
+      <span class="k">{repo.language?.toLowerCase()}</span>
+      <span class="t">{repo.name}</span>
+      <span class="v">↗</span>
+      <span class="d">{repo.description}</span>
+    </a>
+  ))}
+</Base>

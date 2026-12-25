@@ -1,0 +1,63 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+
+const jobs = [
+  { time: "2025–now", role: "Software Engineer", co: "MCP-Builder.ai", text: "Backend services built independently, including a licensing service and secrets storage. Automated batch jobs for infrastructure maintenance." },
+  { time: "2023–now", role: "App Developer, freelance", co: "Nonna Anna", text: "Cross-platform app for Android and iOS in React Native, from concept to production. Authentication and data storage." },
+  { time: "2022–2023", role: "Civilian Service", co: "FOKUS MENSCH", text: "Excel-based visualisation system for client progress; technical support for social workers." },
+  { time: "2023–now", role: "B.Sc. Computer Science", co: "JKU Linz", text: "Thesis: Toy Kernel on a RISC-V virtual platform for teaching." },
+];
+const skills = [
+  ["languages", "c, java, python, typescript, rust, go, risc-v, x86"],
+  ["stack", "linux, docker, podman, git, postgres, azure"],
+  ["libraries", "spring, fastapi, tokio, react native, express"],
+];
+const recommendations = [
+  {
+    who: "Dominik Ramplet",
+    role: "CEO, Apichap Solutions FlexCo · 08.2026",
+    quote: "He thinks through architecture, makes technical decisions and takes ownership of the implementation from start to finish. […] When we needed a reverse gateway application, a task we had planned well over two weeks for, Thomas delivered a working solution in under five days.",
+  },
+  {
+    who: "Michael Weißenböck",
+    role: "CTO, Apichap Solutions FlexCo · 12.2026",
+    quote: "Thomas made important contributions to several product launches, especially in security, architecture, and the design of complex systems. He also uncovered and addressed security concerns that had gone unnoticed by our AI agents.",
+  },
+];
+---
+
+<Base title="About" description={`About ${site.name}: experience and skills.`} active="about">
+  <h1>about</h1>
+  <p class="lede">Developer based in Vienna, working mainly with Java &amp; C, focused on building reliable, performant software. Currently building a Toy Kernel to understand computers from the ground up.</p>
+  <p class="lede">Outside of work I'm into hobby projects, learning new tech, and reading about communication and the craft of software itself.</p>
+
+  <h2 class="sec">experience</h2>
+  {jobs.map((job) => (
+    <div class="row">
+      <span class="k">{job.time}</span>
+      <span class="t">{job.role} <i>@ {job.co}</i></span>
+      <span></span>
+      {job.text && <span class="d">{job.text}</span>}
+    </div>
+  ))}
+
+  <h2 class="sec">recommendations<small>{recommendations.length}</small></h2>
+  {recommendations.map((rec) => (
+    <figure class="rec">
+      <p>{rec.quote}</p>
+      <figcaption>
+        <span class="who">{rec.who}</span>
+        <span class="role">{rec.role}</span>
+      </figcaption>
+    </figure>
+  ))}
+
+  <h2 class="sec">stack</h2>
+  {skills.map(([group, items]) => (
+    <div class="row">
+      <span class="k">{group}</span>
+      <span class="t" style="font-weight:400">{items}</span>
+    </div>
+  ))}
+</Base>
